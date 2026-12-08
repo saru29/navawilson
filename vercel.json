@@ -74,6 +74,21 @@
       "source": "/author/varnesh{/}?",
       "destination": "/blogs/",
       "permanent": true
+    },
+    {
+      "source": "/landlord-and-tenant-board{/}?",
+      "destination": "/litigation-lawyerss/",
+      "permanent": false
+    },
+    {
+      "source": "/commercial-litigation{/}?",
+      "destination": "/litigation-lawyerss/",
+      "permanent": false
+    },
+    {
+      "source": "/small-claims-court{/}?",
+      "destination": "/litigation-lawyerss/",
+      "permanent": false
     }
   ]
 }

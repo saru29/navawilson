@@ -1,3 +1,5 @@
+import { HIDDEN_URLS } from './redirects.mjs';
+
 export const FIRM_NAME = 'Nava Wilson PC';
 export const PHONE = '(416) 321-1100';
 export const PHONE_HREF = 'tel:+14163211100';
@@ -14,6 +16,8 @@ export const GTM_ID = 'GTM-M6H6DWP';
 export const WEB3FORMS_ACCESS_KEY = 'ccfc375f-cf68-4268-9d76-f254dc03b890';
 
 export type NavLink = { label: string; href: string; children?: NavLink[] };
+
+export const isHidden = (href?: string) => !!href && HIDDEN_URLS.includes(href);
 
 export const PRACTICE_AREAS: NavLink[] = [
   {
@@ -34,7 +38,8 @@ export const PRACTICE_AREAS: NavLink[] = [
       { label: 'Commercial Litigation', href: '/commercial-litigation/' },
       { label: 'Small Claims Court', href: '/small-claims-court/' },
       { label: 'Real Estate Breaches', href: '/real-estate-breaches/' },
-    ],
+      { label: 'Mortgage Enforcement', href: '/mortgage-enforcement/' },
+    ].filter((l) => !isHidden(l.href)),
   },
   {
     label: 'Wills and Estates',

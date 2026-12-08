@@ -12,3 +12,6 @@ export const OLD_URLS = {
   '/real-state-law-service/': '/real-estate-lawyers/',
   '/litigation-lawyers-in-toronto/': '/litigation-lawyerss/',
 };
+
+// Practice areas taken off the site for now; they 302 to the Litigation page. Keep vercel.json in step.
+export const HIDDEN_URLS = ['/landlord-and-tenant-board/', '/commercial-litigation/', '/small-claims-court/'];

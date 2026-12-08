@@ -1,4 +1,6 @@
 ---
+import { isHidden } from '../../data/site';
+
 // Icons: Tabler Icons (MIT).
 const services = [
   {
@@ -22,7 +24,7 @@ const services = [
       ['Commercial Litigation', '/commercial-litigation/'],
       ['Landlord Tenant Board', '/landlord-and-tenant-board/'],
       ['Small Claims Court', '/small-claims-court/'],
-      ['Mortgage Enforcement'],
+      ['Mortgage Enforcement', '/mortgage-enforcement/'],
     ],
   },
   {
@@ -64,7 +66,7 @@ const services = [
           </span>
           <h3><a href={s.href}>{s.title}</a></h3>
           <ul class="items">
-            {s.items.map(([label, href]) => <li>{href ? <a href={href}>{label}</a> : label}</li>)}
+            {s.items.filter(([, href]) => !isHidden(href)).map(([label, href]) => <li>{href ? <a href={href}>{label}</a> : label}</li>)}
           </ul>
           <a href={s.href} class="more" aria-label={`Learn more about ${s.title}`}>Learn more <span aria-hidden="true">→</span></a>
         </li>
