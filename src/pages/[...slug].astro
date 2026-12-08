@@ -3,12 +3,13 @@ import { getCollection, render } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Blocks from '../components/elementor/Blocks.astro';
 import { formatDate } from '../lib/format';
+import { isHidden } from '../data/site';
 import '../styles/elementor.css';
 
 // Blog posts and imported pages live at the site root, matching the WordPress URLs.
 export async function getStaticPaths() {
   const collections = await Promise.all([getCollection('blog'), getCollection('pages'), getCollection('layouts')]);
-  return collections.flat().map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+  return collections.flat().filter((entry) => !isHidden(`/${entry.id}/`)).map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
 }
 
 const { entry } = Astro.props;
