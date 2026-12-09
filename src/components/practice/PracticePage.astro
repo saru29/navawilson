@@ -1,0 +1,116 @@
+---
+import Blocks from '../elementor/Blocks.astro';
+import PostCarousel from '../PostCarousel.astro';
+import { toParts, breadcrumb } from '../../lib/practice';
+import { PHONE, PHONE_HREF, EMAIL, ADDRESS_LINES } from '../../data/site';
+import '../../styles/elementor.css';
+import '../../styles/practice.css';
+
+interface Props {
+  id: string;
+  sections: any[];
+  popups?: Record<string, any[]>;
+  title: string;
+}
+
+const { id, sections, popups, title } = Astro.props;
+const parts = toParts(sections);
+const crumbs = breadcrumb(id);
+---
+
+<main class="pa el-page">
+  {parts.map((p, n) => {
+    if (p.role === 'hero') {
+      const btns = p.buttons.length ? p.buttons : [{ label: 'Contact Us', href: '/contact-us/' }];
+      return (
+        <section class="pa-hero">
+          <div class="pa-wrap pa-hero__grid">
+            <div class="pa-hero__copy">
+              <nav class="pa-crumbs" aria-label="Breadcrumb">
+                <a href="/">Home</a>
+                {crumbs.map((c) => <><span aria-hidden="true">/</span><a href={c.href}>{c.label}</a></>)}
+                <span aria-hidden="true">/</span><span aria-current="page">{title}</span>
+              </nav>
+              <h1 set:html={p.headings.join(' ')} />
+              {p.texts.map((t) => <div class="pa-lead" set:html={t} />)}
+              <div class="pa-actions">
+                {btns.map((b, i) => <a href={b.href} class:list={['pa-btn', i > 0 && 'pa-btn--ghost']}>{b.label}</a>)}
+                {p.buttons.length === 0 && <a href={PHONE_HREF} class="pa-btn pa-btn--ghost">{PHONE}</a>}
+              </div>
+            </div>
+            <aside class="pa-contact">
+              <p class="pa-eyebrow">Contact us</p>
+              <a href={PHONE_HREF} class="pa-contact__row"><span>Phone</span>{PHONE}</a>
+              <a href={`mailto:${EMAIL}`} class="pa-contact__row"><span>Email</span>{EMAIL}</a>
+              <div class="pa-contact__row"><span>Office</span>{ADDRESS_LINES.join(', ')}</div>
+            </aside>
+          </div>
+        </section>
+      );
+    }
+
+    if (p.role === 'cta') {
+      return (
+        <section class="pa-wrap pa-section">
+          <div class="pa-cta">
+            <div class="pa-cta__copy">
+              {p.eyebrow && <p class="pa-cta__eyebrow">{p.eyebrow}</p>}
+              <h2 set:html={p.headings.join(' ')} />
+              {p.texts.map((t) => <div class="pa-cta__text" set:html={t} />)}
+            </div>
+            <a href={p.button.href} class="pa-btn pa-btn--light">{p.button.label}</a>
+          </div>
+        </section>
+      );
+    }
+
+    if (p.role === 'band') {
+      return (
+        <section class:list={['pa-band', parts[n - 1]?.role === 'band' && 'pa-band--light']}>
+          <div class="pa-wrap pa-band__inner">
+            <h2 class="pa-h2" set:html={p.heading} />
+            <ol class="pa-band__list" style={`--cols:${Math.min(p.items.length, 4)}`}>
+              {p.items.map((item, i) => (
+                <li>
+                  {p.numbered && <span class="pa-band__num">{String(i + 1).padStart(2, '0')}</span>}
+                  <h3 set:html={item.heading} />
+                  {item.text && <div class="pa-band__text" set:html={item.text} />}
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
+      );
+    }
+
+    if (p.role === 'faq') {
+      return (
+        <section class="pa-wrap pa-section pa-faq">
+          <h2 class="pa-h2" set:html={p.heading} />
+          <div class="pa-faq__list">
+            {p.items.map((item, i) => (
+              <details name={`faq-${id}`} open={i === 0}>
+                <summary>{item.title}<span class="pa-faq__icon" aria-hidden="true" /></summary>
+                <div class="pa-faq__body" set:html={item.html} />
+              </details>
+            ))}
+          </div>
+        </section>
+      );
+    }
+
+    if (p.role === 'insights') {
+      return (
+        <section class="pa-wrap pa-section">
+          <div class="pa-insights__head">
+            <h2 class="pa-h2" set:html={p.heading} />
+            {p.button && <a href={p.button.href} class="pa-btn pa-btn--ghost">{p.button.label}</a>}
+          </div>
+          <PostCarousel slugs={p.slugs} />
+        </section>
+      );
+    }
+
+    return <div class="pa-raw"><Blocks items={[p.section]} popups={popups} top /></div>;
+  })}
+</main>

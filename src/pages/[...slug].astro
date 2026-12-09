@@ -2,6 +2,8 @@
 import { getCollection, render } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Blocks from '../components/elementor/Blocks.astro';
+import PracticePage from '../components/practice/PracticePage.astro';
+import { NOT_PRACTICE_PAGES } from '../lib/practice';
 import { formatDate } from '../lib/format';
 import { isHidden } from '../data/site';
 import '../styles/elementor.css';
@@ -25,7 +27,9 @@ const Content = entry.collection === 'layouts' ? null : (await render(entry)).Co
   image={entry.collection === 'blog' ? entry.data.image : undefined}
   type={isPost ? 'article' : 'website'}
 >
-  {entry.collection === 'layouts' ? (
+  {entry.collection === 'layouts' && !NOT_PRACTICE_PAGES.includes(entry.id) ? (
+    <PracticePage id={entry.id} sections={entry.data.sections} popups={entry.data.popups} title={entry.data.title} />
+  ) : entry.collection === 'layouts' ? (
     <main class="el-page"><Blocks items={entry.data.sections} popups={entry.data.popups} top /></main>
   ) : (
     <main>
